@@ -1,0 +1,11 @@
+package com.example.SalaryMS;
+
+public class SalaryResponse {
+	
+	public String name;
+	public String salary;
+
+
+	
+
+}

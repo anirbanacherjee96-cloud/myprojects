@@ -1,0 +1,16 @@
+package com.main.SalaryMS;
+
+public class SalaryResponse {
+	
+	public String salary;
+
+	public String getSalary() {
+		return salary;
+	}
+
+	public void setSalary(String salary) {
+		this.salary = salary;
+	}
+	
+
+}

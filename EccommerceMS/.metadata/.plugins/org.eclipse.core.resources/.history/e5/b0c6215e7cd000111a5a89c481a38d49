@@ -1,0 +1,9 @@
+package com.example.SalaryMS;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+//import com.example.EmployeeMS.Employee;
+
+public interface SalaryRepository  extends JpaRepository<Salary, String> {
+
+}

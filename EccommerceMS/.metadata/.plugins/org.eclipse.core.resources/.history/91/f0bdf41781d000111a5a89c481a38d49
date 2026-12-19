@@ -1,0 +1,28 @@
+package com.example.SalaryMS;
+
+public class SalaryResponse {
+	
+	public String name;
+	public String salary;
+	public SalaryResponse(int name, int salary) {
+		super();
+		this.name = name;
+		this.salary = salary;
+	}
+	public int getName() {
+		return name;
+	}
+	public void setName(int name) {
+		this.name = name;
+	}
+	public int getSalary() {
+		return salary;
+	}
+	public void setSalary(int salary) {
+		this.salary = salary;
+	}
+	
+
+	
+
+}

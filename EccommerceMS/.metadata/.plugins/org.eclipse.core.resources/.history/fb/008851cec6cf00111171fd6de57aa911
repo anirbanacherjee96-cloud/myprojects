@@ -1,0 +1,74 @@
+package com.main.SalaryMS;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.http.HttpStatus; // IMPORTED THIS
+
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpHeaders;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+
+
+@RestController
+@RequestMapping("/api/salary")
+
+public class SalaryController {
+	 @Autowired
+	    private com.fasterxml.jackson.databind.ObjectMapper objectMapper;
+
+	@PostMapping("/dets")
+	 
+	    public ResponseEntity<SalaryResponse> getSalaryDetails(@RequestBody SalaryRequest request) {
+		 
+		 HttpResponse<String> response;
+		ObjectMapper objectMapper = new ObjectMapper();
+		try { 
+			  System.out.println("inside slaray detials" );
+			String id=request.getEmpid();
+		 HttpClient client = HttpClient.newHttpClient();
+		
+
+	        // 2. Build the GET request
+		 String jsonInput = "{\"empid\": \\"+id+"}";
+
+		// 2. Build a POST request carrying the payload
+		HttpRequest requestemp = HttpRequest.newBuilder()
+		        .uri(URI.create("http://localhost:8081/api/employees/details"))
+		        .header("Content-Type", "application/json") // Tells the API you are sending JSON
+		        .header("Accept", "application/json")
+		        .POST(HttpRequest.BodyPublishers.ofString(jsonInput)) // Passes the input
+		        .build();
+		 
+	        response = client.send(requestemp, HttpResponse.BodyHandlers.ofString());
+
+	        System.out.println("Status Code: " + response.statusCode());
+	        System.out.println("Response: " + response.body());
+	        
+	        SalaryResponse salaryResponseBody = objectMapper.readValue(response.body(), SalaryResponse.class);
+	        return ResponseEntity
+			        .status(response.statusCode()) // Dynamically keeps 200, 400, 500 status codes
+			        .body(salaryResponseBody); 
+		}
+		catch(Exception e)
+		{
+			
+			e.printStackTrace();
+			 return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+		}
+		
+		 
+	 }
+	 }
+	
+	
+
+

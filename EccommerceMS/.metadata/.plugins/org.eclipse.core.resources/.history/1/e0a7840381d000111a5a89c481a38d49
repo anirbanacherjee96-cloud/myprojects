@@ -1,0 +1,17 @@
+package com.example.SalaryMS;
+
+public class SalaryRequest {
+	
+	public String empid;
+
+	public int getEmpid() {
+		return empid;
+	}
+
+	public void setEmpid(int empid) {
+		this.empid = empid;
+	}
+
+
+
+}

@@ -1,0 +1,13 @@
+package com.example.SalaryMS;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
+class SalaryMsApplicationTests {
+
+    @Test
+    void contextLoads() {
+        // This checks if your context starts up smoothly
+    }
+}

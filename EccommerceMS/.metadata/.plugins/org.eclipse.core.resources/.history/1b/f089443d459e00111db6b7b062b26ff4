@@ -1,0 +1,42 @@
+package com.example.demo;
+
+import java.math.*;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+@Component
+public class BalanceModel {
+	
+	@Autowired
+    private Balancereository balanceRepository;
+	public double returnbalance()
+	
+	{
+		
+		//Object balanceRepository;
+		double databaseBalance=0d;
+		
+		try {
+		System.out.println("inside BalanceModel returnbalance h");	
+		
+		Class<?> clazz = Class.forName("oracle.jdbc.driver.T4CPreparedStatement");
+        java.security.ProtectionDomain pd = clazz.getProtectionDomain();
+        System.out.println("=================================================================");
+        System.out.println("CRITICAL -> Oracle Driver is loading from: " + pd.getCodeSource().getLocation());
+        System.out.println("=================================================================");
+		//java.security.ProtectionDomain pd = oracle.jdbc.driver.T4CPreparedStatement.class.getProtectionDomain();
+	    //System.out.println("CRITICAL -> Oracle Driver is loading from: " + pd.getCodeSource().getLocation());
+	    
+		 databaseBalance = balanceRepository.calculateNetBalance();
+		}
+		
+		catch(Exception e)
+		{
+			
+			e.printStackTrace();
+	
+		}
+		return databaseBalance;
+	}
+
+}

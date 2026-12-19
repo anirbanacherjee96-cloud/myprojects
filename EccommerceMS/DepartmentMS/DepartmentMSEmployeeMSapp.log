@@ -1,0 +1,33 @@
+2026-10-24 18:48:27 [main] INFO  com.main.DepartmentMS.DepartmentMsApplication - Starting DepartmentMsApplication using Java 17.0.2 with PID 10200 (C:\Users\anirban\eclipse-workspace\EccommerceMS\DepartmentMS\target\classes started by anirban in C:\Users\anirban\eclipse-workspace\EccommerceMS\DepartmentMS)
+2026-10-24 18:48:27 [main] INFO  com.main.DepartmentMS.DepartmentMsApplication - No active profile set, falling back to 1 default profile: "default"
+2026-10-24 18:48:29 [main] INFO  org.springframework.data.repository.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-10-24 18:48:29 [main] INFO  org.springframework.data.repository.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 122 ms. Found 1 JPA repository interface.
+2026-10-24 18:48:31 [main] INFO  org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+2026-10-24 18:48:31 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8082"]
+2026-10-24 18:48:31 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-10-24 18:48:31 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.30]
+2026-10-24 18:48:31 [main] INFO  org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-10-24 18:48:31 [main] INFO  org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 4166 ms
+2026-10-24 18:48:32 [main] INFO  org.hibernate.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-10-24 18:48:32 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-10-24 18:48:32 [main] INFO  org.hibernate.cache.internal.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-10-24 18:48:33 [main] INFO  org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-10-24 18:48:33 [main] WARN  org.hibernate.orm.deprecation - HHH90000021: Encountered deprecated setting [hibernate.temp.use_jdbc_metadata_defaults], use [hibernate.boot.allow_jdbc_metadata_access] instead
+2026-10-24 18:48:33 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: OracleDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-10-24 18:48:35 [main] INFO  org.hibernate.engine.transaction.jta.platform.internal.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-10-24 18:48:35 [main] INFO  org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-10-24 18:48:36 [main] WARN  org.springframework.boot.autoconfigure.orm.jpa.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-10-24 18:48:37 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8082"]
+2026-10-24 18:48:37 [main] INFO  org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path '/'
+2026-10-24 18:48:37 [main] INFO  com.main.DepartmentMS.DepartmentMsApplication - Started DepartmentMsApplication in 11.01 seconds (process running for 12.942)
+2026-10-24 18:48:52 [http-nio-8082-exec-1] INFO  org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-10-24 18:48:52 [http-nio-8082-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-10-24 18:48:52 [http-nio-8082-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-10-24 18:48:53 [http-nio-8082-exec-1] INFO  com.main.DepartmentMS.DepartmentController - [FLOW] inside anirban  getdepartmentdetails {}
+2026-10-24 18:48:53 [http-nio-8082-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-10-24 18:48:54 [http-nio-8082-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection oracle.jdbc.driver.T4CConnection@5cb1fe9e
+2026-10-24 18:48:54 [http-nio-8082-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-10-24 18:48:54 [http-nio-8082-exec-1] INFO  com.main.DepartmentMS.DepartmentController - [FLOW] inside tania  getdepartmentdetails {}
+2026-10-24 18:50:36 [http-nio-8082-exec-6] INFO  com.main.DepartmentMS.DepartmentController - [FLOW] inside anirban  getdepartmentdetails {}
+2026-10-24 18:50:36 [http-nio-8082-exec-6] INFO  com.main.DepartmentMS.DepartmentController - [FLOW] inside tania  getdepartmentdetails {}
+2026-10-24 18:50:42 [http-nio-8082-exec-7] INFO  com.main.DepartmentMS.DepartmentController - [FLOW] inside anirban  getdepartmentdetails {}

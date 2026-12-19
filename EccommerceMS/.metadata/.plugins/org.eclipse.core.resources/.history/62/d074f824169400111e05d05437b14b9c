@@ -1,0 +1,89 @@
+package com.example.demo;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
+//package com.example.demo;
+
+
+
+@Controller
+public class expenseController {
+	@Autowired 
+	userDto userdto;
+	
+	@Autowired 
+	loginValidationModel loginvalidation;
+	
+	@Autowired 
+	expenseListModel expensemodel;
+	@GetMapping("/login")
+	public String welcome()
+	{
+		
+	return "redirect:/login.html";	
+	}
+	
+	@PostMapping("/api/expenses/bulk")
+	public ResponseEntity bulkExpenseSave(@RequestBody ExpenseRequest request)
+	{
+		System.out.println("Received: expenseList = " +request);	
+		
+		if (request.getItems() == null || request.getItems().isEmpty()) {
+            return ResponseEntity.badRequest().body("No records received.");
+        }
+		
+		
+		 for (ExpenseItem item : request.getItems()) {
+	            
+	            // Access values individually
+	            String category = item.getCategory();
+	            Double amount = item.getAmount();
+	            
+	            System.out.println("Category: " + category + " | Amount: " + amount);
+	            
+	            // Core database entry insertion logic goes here:
+	            // expenseRepository.save(new ExpenseEntity(category, amount));
+	            expensemodel.savexpense(item);
+	        }
+		 
+		 
+		
+		//return " ";
+		return ResponseEntity.ok("Successfully saved all expenses to database!");
+	}
+	@PostMapping("/submit")
+   // @ResponseBody // Return plain text instead of a view
+    public String handleForm(@RequestParam String username, @RequestParam String password) {
+		System.out.println("Received: username = " + username + ", password = " + password);
+		userdto.setUsername(username);
+		userdto.setPassword(password);
+	String output=loginvalidation.loginvalidation(userdto);
+	  //return "Received: username = " + username + ", password = " + password;
+	
+	if (output.equals("PASS"))
+		return "redirect:/Success.html";	
+	
+	else 
+		
+		//return "redirect:/login.html";
+		
+		//model.addAttribute("error", "Invalid username or password.");
+		 return "redirect:/login.html#error";
+	
+	
+	//return	output;
+        
+       
+    }
+	
+
+}

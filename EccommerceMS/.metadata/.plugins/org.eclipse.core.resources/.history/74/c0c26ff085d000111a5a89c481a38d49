@@ -1,0 +1,6 @@
+package com.example.SalaryMS;
+
+public class SalaryRequest {
+
+	public String empid;
+}

@@ -1,0 +1,22 @@
+package com.main.SalaryMS;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "t_salary_detaials", schema = "HR") // Maps to hr.t_employee_details
+public class Salary {
+	
+	@Id 
+    @Column(name = "EMPID")
+    private String empid;
+
+    @Column(name = "FIRSTNAME")
+    private String firstName;
+
+    @Column(name = "LASTNAME")
+    private String lastName;
+
+}

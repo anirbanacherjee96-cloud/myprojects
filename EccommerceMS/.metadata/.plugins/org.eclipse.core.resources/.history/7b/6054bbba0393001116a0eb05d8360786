@@ -1,0 +1,70 @@
+
+
+import java.sql.*;
+import java.io.*;
+public class JDBC {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		
+		//Class.forName(“oracle.jdbc.driver.OracleDriver”);
+		
+		try {
+		Class.forName("oracle.jdbc.driver.OracleDriver");
+		
+		 String DB_URL = "jdbc:oracle:thin:@localhost:1521:xe";
+	     String USER = "hr";
+	     String PASS = "hr1";
+		
+	     Connection conn = DriverManager.getConnection(DB_URL, USER, PASS);
+	     
+	     System.out.println("able to connect the database:"+conn.getClass());
+	     
+	   Statement stmt=conn.createStatement();
+	   
+	  ResultSet rs=stmt.executeQuery("select t.employee_id,t.first_name,t.last_name from employees t ");
+	 
+	  
+	  while (rs.next())
+		  
+	  {
+		  
+		  System.out.println("the employee id "+rs.getInt(1));
+		  System.out.println("the employee empname "+rs.getString(2)+ " /n"+rs.getString(3));
+		//  System.out.println("the employee empname "+rs.getString(3));
+	  }
+	  
+	 rs.close();
+	 //stmt.close();
+	 int	r=stmt.executeUpdate("update employees e \r\n"
+			+ "set e.salary=e.salary+500\r\n"
+			+ "where e.employee_id=100");
+
+
+	 
+	 PreaparedStatement ps=conn.createStatement();
+
+System.out.println("the affected records "+r);
+	  
+	 
+	 
+		}
+		
+		catch(Exception e)
+		{
+			
+			e.printStackTrace();
+			System.out.println("inside exception");
+			
+		}
+		
+	
+		
+		//PreparedStatement ps1=conn.
+		
+		//System.out.println("after adding two numbers");
+		//Class.forName(“oracle.jdbc.driver.OracleDriver”);
+
+	}
+
+}

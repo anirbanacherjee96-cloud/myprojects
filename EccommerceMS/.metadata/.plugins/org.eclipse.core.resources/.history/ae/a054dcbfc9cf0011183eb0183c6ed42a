@@ -1,0 +1,17 @@
+package com.main.SalaryMS;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class SalaryMsApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(SalaryMsApplication.class, args);
+	}
+	   @Bean
+	    public ObjectMapper objectMapper() {
+	        return new ObjectMapper();
+	    }
+
+}

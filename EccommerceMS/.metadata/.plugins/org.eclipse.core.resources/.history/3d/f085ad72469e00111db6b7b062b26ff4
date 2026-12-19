@@ -1,0 +1,48 @@
+package com.example.demo;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@RESTController
+
+@RequestMapping("/api")
+
+
+
+public class BalanceController {
+	@Autowired
+	BalanceModel balancemodel;
+	
+	@GetMapping("balance")
+	public double monthlybalance()
+	{
+		
+		double balance=0;
+		
+		try {
+		System.out.println("inside monthlybalance" );
+		System.out.println("inside monthlybalance234" );	
+	 balance=balancemodel.returnbalance();
+		
+		
+	System.out.println("inside monthly expnse this month"+ balance);	
+		
+		} 
+		
+		catch(Exception e)
+		{
+			
+		e.printStackTrace();	
+		}
+		return balance;
+		//return ResponseEntity.ok("Successfully saved all expenses to database!");
+	}
+	
+	
+
+}

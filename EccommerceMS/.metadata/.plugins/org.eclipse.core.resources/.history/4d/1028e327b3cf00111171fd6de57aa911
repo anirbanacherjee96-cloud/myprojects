@@ -1,0 +1,8 @@
+package com.main.SalaryMS;
+
+public class SalaryResponse {
+	
+	public String salary;
+	
+
+}

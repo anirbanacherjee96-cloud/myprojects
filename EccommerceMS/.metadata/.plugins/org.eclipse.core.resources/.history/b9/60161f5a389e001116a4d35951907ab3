@@ -1,0 +1,16 @@
+package com.example.demo;
+
+import java.math.*;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+import org.springframework.stereotype.Repository;
+import java.math.BigDecimal;
+
+public interface Balancereository extends JpaRepository<Integer, Integer>{
+	
+	@Query(value = "SELECT (SELECT t.amount FROM hr.t_investment_details t) - (SELECT t1.amount FROM hr.t_expense_details t1) FROM dual where rownum=1", nativeQuery = true)
+    double calculateNetBalance();
+
+}

@@ -1,0 +1,33 @@
+package com.example.demo;
+
+import java.math.*;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+@Component
+public class BalanceModel {
+	
+	@Autowired
+    private Balancereository balanceRepository;
+	public double returnbalance()
+	
+	{
+		
+		//Object balanceRepository;
+		double databaseBalance=0;
+		
+		try {
+		System.out.println("inside BalanceModel returnbalance h");	
+		 databaseBalance = balanceRepository.calculateNetBalance();
+		}
+		
+		catch(Exception e)
+		{
+			
+			e.printStackTrace();
+	
+		}
+		return databaseBalance;
+	}
+
+}

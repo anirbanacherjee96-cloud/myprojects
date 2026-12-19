@@ -1,0 +1,71 @@
+package com.main.SalaryMS;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+
+
+@RestController
+@RequestMapping("/api/salary")
+
+public class SalaryController {
+	
+	 @PostMapping("/dets")
+	 
+	    public ResponseEntity<SalaryResponse> getSalaryDetails(@RequestBody SalaryRequest request) {
+		 
+		 HttpResponse<String> response;
+		try { 
+			  System.out.println("inside slaray detials" );
+			String id=request.getEmpid();
+		 HttpClient client = HttpClient.newHttpClient();
+
+	        // 2. Build the GET request
+		 String jsonInput = "{\"empid\": \\"+id+"}";
+
+		// 2. Build a POST request carrying the payload
+		HttpRequest requestemp = HttpRequest.newBuilder()
+		        .uri(URI.create("http://localhost:8081/api/employees/details"))
+		        .header("Content-Type", "application/json") // Tells the API you are sending JSON
+		        .header("Accept", "application/json")
+		        .POST(HttpRequest.BodyPublishers.ofString(jsonInput)) // Passes the input
+		        .build();
+		 
+	        response = client.send(requestemp, HttpResponse.BodyHandlers.ofString());
+
+	        System.out.println("Status Code: " + response.statusCode());
+	        System.out.println("Response: " + response.body());
+	       
+		}
+		
+		
+		catch(Exception e)
+		{
+			
+			e.printStackTrace();
+		}
+		 
+		//  return ResponseEntity.ok(response);  
+         return ResponseEntity.notFound().build();
+		
+		  
+
+		 
+	 }
+	 
+	 
+	 
+	 }
+	
+	
+
+

@@ -1,0 +1,23 @@
+spring.application.name=DepartmentMS
+
+server.port=8082
+# Clean resource config
+spring.web.resources.cache.period=0
+
+# Clean Oracle Express database coordinates
+spring.datasource.url=jdbc:oracle:thin:@localhost:1521:xe
+spring.datasource.username=hr
+spring.datasource.password=hr1
+spring.datasource.driver-class-name=oracle.jdbc.OracleDriver
+
+# Hikari Connection Pool settings bypasses
+spring.datasource.hikari.connection-test-query=SELECT 1 FROM DUAL
+
+# Core JPA Configurations
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.OracleDialect
+spring.jpa.hibernate.ddl-auto=none
+spring.jpa.show-sql=true
+
+# CRITICAL FIX: Tells modern Hibernate to bypass calling missing driver LOB/Clob methods
+spring.jpa.properties.hibernate.jdbc.use_get_generated_keys=true
+spring.jpa.properties.hibernate.temp.use_jdbc_metadata_defaults=false

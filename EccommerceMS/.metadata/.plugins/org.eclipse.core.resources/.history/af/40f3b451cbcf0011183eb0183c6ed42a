@@ -1,0 +1,15 @@
+package com.main.SalaryMS;
+
+public class SalaryRequest {
+	
+	public String Empid;
+
+	public String getEmpid() {
+		return Empid;
+	}
+
+	public void setEmpid(String empid) {
+		this.Empid = Empid;
+	}
+
+}

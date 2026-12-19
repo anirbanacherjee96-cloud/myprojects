@@ -1,0 +1,35 @@
+package com.example.demo;
+import java.util.date;
+
+
+//Matches each object field inside the list array
+public class ExpenseItem {
+ private String category;
+ private Double amount;
+ private Date transacationdate;
+
+ public Date getTransacationdate() {
+	return transacationdate;
+}
+
+public void setTransacationdate(Date transacationdate) {
+	this.transacationdate = transacationdate;
+}
+
+// Getters and Setters
+ public String getCategory() {
+     return category;
+ }
+
+ public void setCategory(String category) {
+     this.category = category;
+ }
+
+ public Double getAmount() {
+     return amount;
+ }
+
+ public void setAmount(Double amount) {
+     this.amount = amount;
+ }
+}
