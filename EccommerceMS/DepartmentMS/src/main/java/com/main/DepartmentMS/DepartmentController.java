@@ -37,6 +37,7 @@ public class DepartmentController {
 	{
 	
 		log.info("[FLOW] inside anirban  getdepartmentdetails {}");
+	System.out.println("anirbanis here with tania");
 		
 		String deptid=request.getDeptid();
 		Optional<DepartmentEntity> dbEmployee = depratmentrepository.findById(deptid);
